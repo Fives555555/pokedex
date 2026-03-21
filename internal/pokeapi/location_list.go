@@ -12,6 +12,15 @@ func (c *Client) ListLocations(pageURL *string) (RespShallowLocations, error) {
 		url = *pageURL
 	}
 
+	if output, ok := c.cache.Get(url); ok {
+		params := RespShallowLocations{}
+		err := json.Unmarshal(output, &params)
+		if err != nil {
+			return RespShallowLocations{}, err
+		}
+		return params, nil
+	}
+
 	req, err := http.NewRequest("GET", url, nil)
 	if err != nil {
 		return RespShallowLocations{}, err
@@ -34,5 +43,6 @@ func (c *Client) ListLocations(pageURL *string) (RespShallowLocations, error) {
 		return RespShallowLocations{}, err
 	}
 
+	c.cache.Add(url, body)
 	return params, nil
 }
