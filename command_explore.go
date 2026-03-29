@@ -6,7 +6,7 @@ import (
 )
 
 func commandExplore(cfg *config, area []string) error {
-	if len(area) == 0 {
+	if len(area) != 1 {
 		return errors.New("No area given")
 	}
 
