@@ -50,6 +50,7 @@ type config struct {
 	pokeapiClient    pokeapi.Client
 	nextLocationsURL *string
 	prevLocationsURL *string
+	caughtPokemon    map[string]pokeapi.RespPokemonInfo
 }
 
 func getCommands() map[string]cliCommand {
@@ -78,6 +79,11 @@ func getCommands() map[string]cliCommand {
 			name:        "explore",
 			description: "List Pokemon in given area",
 			callback:    commandExplore,
+		},
+		"catch": {
+			name:        "catch",
+			description: "Catch a Pokemon",
+			callback:    commandCatch,
 		},
 	}
 }
