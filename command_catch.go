@@ -21,6 +21,7 @@ func commandCatch(cfg *config, area []string) error {
 	if check < 40 {
 		fmt.Printf("%s was caught!\n", area[0])
 		cfg.caughtPokemon[pokemon.Name] = pokemon
+		fmt.Println("You may now inspect it with the inspect command.")
 		return nil
 	}
 	fmt.Printf("%s escaped!\n", area[0])
